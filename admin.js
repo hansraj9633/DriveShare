@@ -1,3 +1,4 @@
+```javascript
 import {
 
   auth,
@@ -131,31 +132,48 @@ document.getElementById("addFileBtn")
 
   }
 
+  // CONVERT DRIVE LINK
+
   link = convertDriveLink(link);
 
-  await addDoc(
+  try{
 
-    collection(db,"files"),
+    await addDoc(
 
-    {
+      collection(db,"files"),
 
-      name,
-      size,
-      icon,
-      link,
-      createdAt: new Date()
+      {
 
-    }
+        name,
+        size,
+        icon,
+        link,
+        createdAt: new Date()
 
-  );
+      }
 
-  clearInputs();
+    );
 
-  loadFiles();
+    clearInputs();
+
+    loadFiles();
+
+    alert("File uploaded successfully");
+
+  }
+
+  catch(error){
+
+    console.error(error);
+
+    alert(error.message);
+
+  }
 
 });
 
 
+```javascript id="c0x7gd"
 // LOAD FILES
 
 async function loadFiles(){
@@ -211,8 +229,8 @@ async function loadFiles(){
         </div>
 
         <button
-        class="delete-btn"
-        onclick="deleteFile('${fileDoc.id}')">
+          class="delete-btn"
+          onclick="deleteFile('${fileDoc.id}')">
 
           Delete
 
@@ -251,8 +269,7 @@ function convertDriveLink(url){
 
   if(match && match[1]){
 
-    return
-`https://drive.google.com/uc?export=download&id=${match[1]}`;
+    return `https://drive.google.com/uc?export=download&id=${match[1]}`;
 
   }
 
