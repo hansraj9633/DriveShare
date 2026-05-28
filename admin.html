@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>DriveShare Admin</title>
+
+  <link rel="preconnect"
+  href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin>
+
+  <link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet">
+
+  <link rel="stylesheet"
+  href="style.css">
+
+</head>
+
+<body>
+
+  <div class="admin-page">
+
+    <!-- LOGIN -->
+
+    <div class="admin-login"
+    id="loginBox">
+
+      <h1>
+        Admin Login
+      </h1>
+
+      <input
+      type="email"
+      id="adminEmail"
+      placeholder="Email">
+
+      <input
+      type="password"
+      id="adminPassword"
+      placeholder="Password">
+
+      <button id="loginBtn">
+
+        Login
+
+      </button>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div class="admin-dashboard hidden"
+    id="adminDashboard">
+
+      <div class="dashboard-header">
+
+        <h1>
+          Admin Panel
+        </h1>
+
+        <button id="logoutBtn">
+
+          Logout
+
+        </button>
+
+      </div>
+
+      <!-- FORM -->
+
+      <div class="admin-form">
+
+        <input
+        type="text"
+        id="fileName"
+        placeholder="File Name">
+
+        <input
+        type="text"
+        id="fileSize"
+        placeholder="File Size">
+
+        <input
+        type="text"
+        id="fileIcon"
+        placeholder="Emoji Icon">
+
+        <input
+        type="text"
+        id="fileLink"
+        placeholder="Google Drive Link">
+
+        <button id="addFileBtn">
+
+          Add File
+
+        </button>
+
+      </div>
+
+      <!-- FILES -->
+
+      <div class="admin-files">
+
+        <h2>
+          Uploaded Files
+        </h2>
+
+        <div id="adminFilesContainer"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script type="module"
+  src="admin.js"></script>
+
+</body>
+
+</html>
