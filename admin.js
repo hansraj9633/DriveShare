@@ -1,4 +1,3 @@
-```javascript
 import {
 
   auth,
@@ -132,48 +131,31 @@ document.getElementById("addFileBtn")
 
   }
 
-  // CONVERT DRIVE LINK
-
   link = convertDriveLink(link);
 
-  try{
+  await addDoc(
 
-    await addDoc(
+    collection(db,"files"),
 
-      collection(db,"files"),
+    {
 
-      {
+      name,
+      size,
+      icon,
+      link,
+      createdAt: new Date()
 
-        name,
-        size,
-        icon,
-        link,
-        createdAt: new Date()
+    }
 
-      }
+  );
 
-    );
+  clearInputs();
 
-    clearInputs();
-
-    loadFiles();
-
-    alert("File uploaded successfully");
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-    alert(error.message);
-
-  }
+  loadFiles();
 
 });
 
 
-```javascript id="c0x7gd"
 // LOAD FILES
 
 async function loadFiles(){
@@ -229,8 +211,8 @@ async function loadFiles(){
         </div>
 
         <button
-          class="delete-btn"
-          onclick="deleteFile('${fileDoc.id}')">
+        class="delete-btn"
+        onclick="deleteFile('${fileDoc.id}')">
 
           Delete
 
